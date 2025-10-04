@@ -1,0 +1,139 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: black;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Courier New', monospace;
+      color: white;
+    }
+
+    /* Estrellas siempre visibles */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      top: 0;
+      left: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    /* Intro inicial */
+    .intro {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .intro h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      animation: blink 1.5s infinite alternate;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      100% { opacity: 0.5; }
+    }
+
+    .telescope {
+      width: 250px;
+      transition: transform 2s ease-in-out, opacity 2s ease-in-out;
+    }
+
+    .zoom {
+      transform: scale(6) translateY(-10%);
+      opacity: 0;
+    }
+
+    /* Contenedor del video */
+    .video-container {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent; /* transparente para ver estrellas */
+      z-index: 3;
+      flex-direction: column;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .video-container.active {
+      display: flex;
+    }
+
+    video {
+      width: auto;
+      height: 80vh;
+      border-radius: 20px;
+      z-index: 4;
+    }
+
+    /* Texto máquina de escribir */
+    .typewriter {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      color: #ffb6c1;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #ffb6c1;
+      width: 0;
+      animation: typing 6s steps(40, end) forwards;
+      text-align: center;
+      z-index: 4;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    /* Mensaje final flotando */
+    .final-message {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      color: #ffd6e0;
+      text-align: center;
+      z-index: 5;
+      animation: float 6s ease-in-out infinite, fadeIn 3s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-20px); }
+      100% { transform: translate(-50%, -50%) translateY(0); }
+    }
